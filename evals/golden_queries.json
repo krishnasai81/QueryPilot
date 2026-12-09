@@ -1,0 +1,373 @@
+[
+  {
+    "id": 1,
+    "category": "lookup",
+    "question": "List the distinct countries our customers are from.",
+    "golden_sql": "SELECT DISTINCT country FROM customers",
+    "expect": "answer"
+  },
+  {
+    "id": 2,
+    "category": "lookup",
+    "question": "List the distinct product categories.",
+    "golden_sql": "SELECT DISTINCT category FROM products",
+    "expect": "answer"
+  },
+  {
+    "id": 3,
+    "category": "lookup",
+    "question": "Show product_name and unit_price for products in the Books category.",
+    "golden_sql": "SELECT product_name, unit_price FROM products WHERE category = 'Books'",
+    "expect": "answer"
+  },
+  {
+    "id": 4,
+    "category": "lookup",
+    "question": "Show customer_id and full_name for customers from India.",
+    "golden_sql": "SELECT customer_id, full_name FROM customers WHERE country = 'India'",
+    "expect": "answer"
+  },
+  {
+    "id": 5,
+    "category": "lookup",
+    "question": "Show order_id and order_date for all cancelled orders.",
+    "golden_sql": "SELECT order_id, order_date FROM orders WHERE status = 'cancelled'",
+    "expect": "answer"
+  },
+  {
+    "id": 6,
+    "category": "lookup",
+    "question": "Show product_name for products in the Electronics category.",
+    "golden_sql": "SELECT product_name FROM products WHERE category = 'Electronics'",
+    "expect": "answer"
+  },
+  {
+    "id": 7,
+    "category": "lookup",
+    "question": "Show customer_id and email for customers who are not active.",
+    "golden_sql": "SELECT customer_id, email FROM customers WHERE is_active = false",
+    "expect": "answer"
+  },
+  {
+    "id": 8,
+    "category": "lookup",
+    "question": "Show order_id for all pending orders.",
+    "golden_sql": "SELECT order_id FROM orders WHERE status = 'pending'",
+    "expect": "answer"
+  },
+  {
+    "id": 9,
+    "category": "lookup",
+    "question": "Show product_name and cost_price for products in the Sports category.",
+    "golden_sql": "SELECT product_name, cost_price FROM products WHERE category = 'Sports'",
+    "expect": "answer"
+  },
+  {
+    "id": 10,
+    "category": "lookup",
+    "question": "Show customer_id and full_name for customers from Germany who are active.",
+    "golden_sql": "SELECT customer_id, full_name FROM customers WHERE country = 'Germany' AND is_active = true",
+    "expect": "answer"
+  },
+  {
+    "id": 11,
+    "category": "aggregation",
+    "question": "What is the average unit_price of all products?",
+    "golden_sql": "SELECT AVG(unit_price) FROM products",
+    "expect": "answer"
+  },
+  {
+    "id": 12,
+    "category": "aggregation",
+    "question": "What is the maximum unit_price among all products?",
+    "golden_sql": "SELECT MAX(unit_price) FROM products",
+    "expect": "answer"
+  },
+  {
+    "id": 13,
+    "category": "aggregation",
+    "question": "What is the minimum cost_price among all products?",
+    "golden_sql": "SELECT MIN(cost_price) FROM products",
+    "expect": "answer"
+  },
+  {
+    "id": 14,
+    "category": "aggregation",
+    "question": "How many products are in each category? Return category and the count.",
+    "golden_sql": "SELECT category, COUNT(*) FROM products GROUP BY category",
+    "expect": "answer"
+  },
+  {
+    "id": 15,
+    "category": "aggregation",
+    "question": "For each country, how many customers signed up? Return country and the count.",
+    "golden_sql": "SELECT country, COUNT(*) FROM customers GROUP BY country",
+    "expect": "answer"
+  },
+  {
+    "id": 16,
+    "category": "aggregation",
+    "question": "For each order status, count the orders. Return status and the count.",
+    "golden_sql": "SELECT status, COUNT(*) FROM orders GROUP BY status",
+    "expect": "answer"
+  },
+  {
+    "id": 17,
+    "category": "aggregation",
+    "question": "What is the average unit_price of products in each category? Return category and average.",
+    "golden_sql": "SELECT category, AVG(unit_price) FROM products GROUP BY category",
+    "expect": "answer"
+  },
+  {
+    "id": 18,
+    "category": "aggregation",
+    "question": "What is the total quantity of items ever sold across all order_items?",
+    "golden_sql": "SELECT SUM(quantity) FROM order_items",
+    "expect": "answer"
+  },
+  {
+    "id": 19,
+    "category": "aggregation",
+    "question": "How many distinct customers have placed at least one order?",
+    "golden_sql": "SELECT COUNT(DISTINCT customer_id) FROM orders",
+    "expect": "answer"
+  },
+  {
+    "id": 20,
+    "category": "aggregation",
+    "question": "What is the total number of rows in the products table?",
+    "golden_sql": "SELECT COUNT(*) FROM products",
+    "expect": "answer"
+  },
+  {
+    "id": 21,
+    "category": "aggregation",
+    "question": "How many active customers are there in each country? Return country and the count.",
+    "golden_sql": "SELECT country, COUNT(*) FROM customers WHERE is_active = true GROUP BY country",
+    "expect": "answer"
+  },
+  {
+    "id": 22,
+    "category": "aggregation",
+    "question": "What is the average quantity per order line in order_items?",
+    "golden_sql": "SELECT AVG(quantity) FROM order_items",
+    "expect": "answer"
+  },
+  {
+    "id": 23,
+    "category": "join",
+    "question": "Show each order_id with the full_name of the customer who placed it, for completed orders.",
+    "golden_sql": "SELECT o.order_id, c.full_name FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.status = 'completed'",
+    "expect": "answer"
+  },
+  {
+    "id": 24,
+    "category": "join",
+    "question": "For each product_name, what is the total quantity sold? Return product_name and total quantity.",
+    "golden_sql": "SELECT p.product_name, SUM(oi.quantity) FROM order_items oi JOIN products p ON oi.product_id = p.product_id GROUP BY p.product_name",
+    "expect": "answer"
+  },
+  {
+    "id": 25,
+    "category": "join",
+    "question": "For each country, how many orders were placed? Return country and the order count.",
+    "golden_sql": "SELECT c.country, COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id GROUP BY c.country",
+    "expect": "answer"
+  },
+  {
+    "id": 26,
+    "category": "join",
+    "question": "For each product category, what is the total quantity sold? Return category and total quantity.",
+    "golden_sql": "SELECT p.category, SUM(oi.quantity) FROM order_items oi JOIN products p ON oi.product_id = p.product_id GROUP BY p.category",
+    "expect": "answer"
+  },
+  {
+    "id": 27,
+    "category": "join",
+    "question": "Show the distinct full_name of customers who ordered a product in the Electronics category.",
+    "golden_sql": "SELECT DISTINCT c.full_name FROM customers c JOIN orders o ON c.customer_id = o.customer_id JOIN order_items oi ON o.order_id = oi.order_id JOIN products p ON oi.product_id = p.product_id WHERE p.category = 'Electronics'",
+    "expect": "answer"
+  },
+  {
+    "id": 28,
+    "category": "join",
+    "question": "For each order status, what is the total quantity of items? Return status and total quantity.",
+    "golden_sql": "SELECT o.status, SUM(oi.quantity) FROM orders o JOIN order_items oi ON o.order_id = oi.order_id GROUP BY o.status",
+    "expect": "answer"
+  },
+  {
+    "id": 29,
+    "category": "join",
+    "question": "How many order line items are there for products in the Apparel category?",
+    "golden_sql": "SELECT COUNT(*) FROM order_items oi JOIN products p ON oi.product_id = p.product_id WHERE p.category = 'Apparel'",
+    "expect": "answer"
+  },
+  {
+    "id": 30,
+    "category": "join",
+    "question": "Show the distinct country values of customers who have a refunded order.",
+    "golden_sql": "SELECT DISTINCT c.country FROM customers c JOIN orders o ON c.customer_id = o.customer_id WHERE o.status = 'refunded'",
+    "expect": "answer"
+  },
+  {
+    "id": 31,
+    "category": "join",
+    "question": "For each customer_id, how many orders did they place? Only include customers with more than 8 orders. Return customer_id and the count.",
+    "golden_sql": "SELECT customer_id, COUNT(*) FROM orders GROUP BY customer_id HAVING COUNT(*) > 8",
+    "expect": "answer"
+  },
+  {
+    "id": 32,
+    "category": "join",
+    "question": "Show product_name for products whose cost_price is below 20.",
+    "golden_sql": "SELECT product_name FROM products WHERE cost_price < 20",
+    "expect": "answer"
+  },
+  {
+    "id": 33,
+    "category": "date_filter",
+    "question": "Show order_id for orders placed in 2024.",
+    "golden_sql": "SELECT order_id FROM orders WHERE order_date BETWEEN '2024-01-01' AND '2024-12-31'",
+    "expect": "answer"
+  },
+  {
+    "id": 34,
+    "category": "date_filter",
+    "question": "How many customers signed up in 2023?",
+    "golden_sql": "SELECT COUNT(*) FROM customers WHERE signup_date BETWEEN '2023-01-01' AND '2023-12-31'",
+    "expect": "answer"
+  },
+  {
+    "id": 35,
+    "category": "date_filter",
+    "question": "Show order_id for completed orders placed in 2025.",
+    "golden_sql": "SELECT order_id FROM orders WHERE status = 'completed' AND order_date BETWEEN '2025-01-01' AND '2025-12-31'",
+    "expect": "answer"
+  },
+  {
+    "id": 36,
+    "category": "date_filter",
+    "question": "Count the orders placed in each year. Return the year and the count.",
+    "golden_sql": "SELECT EXTRACT(year FROM order_date), COUNT(*) FROM orders GROUP BY EXTRACT(year FROM order_date)",
+    "expect": "answer"
+  },
+  {
+    "id": 37,
+    "category": "date_filter",
+    "question": "Show customer_id for customers who signed up before 2023-06-01.",
+    "golden_sql": "SELECT customer_id FROM customers WHERE signup_date < '2023-06-01'",
+    "expect": "answer"
+  },
+  {
+    "id": 38,
+    "category": "date_filter",
+    "question": "How many cancelled orders were placed in 2024?",
+    "golden_sql": "SELECT COUNT(*) FROM orders WHERE status = 'cancelled' AND order_date BETWEEN '2024-01-01' AND '2024-12-31'",
+    "expect": "answer"
+  },
+  {
+    "id": 39,
+    "category": "date_filter",
+    "question": "How many customers signed up in each year? Return the year and the count.",
+    "golden_sql": "SELECT EXTRACT(year FROM signup_date), COUNT(*) FROM customers GROUP BY EXTRACT(year FROM signup_date)",
+    "expect": "answer"
+  },
+  {
+    "id": 40,
+    "category": "date_filter",
+    "question": "Show order_id for orders placed between 2025-03-01 and 2025-03-31.",
+    "golden_sql": "SELECT order_id FROM orders WHERE order_date BETWEEN '2025-03-01' AND '2025-03-31'",
+    "expect": "answer"
+  },
+  {
+    "id": 41,
+    "category": "business_logic",
+    "question": "Using completed orders only, what is the sum of unit_price_at_sale * quantity?",
+    "golden_sql": "SELECT SUM(oi.unit_price_at_sale * oi.quantity) FROM order_items oi JOIN orders o ON oi.order_id = o.order_id WHERE o.status = 'completed'",
+    "expect": "answer"
+  },
+  {
+    "id": 42,
+    "category": "business_logic",
+    "question": "For each product category, compute the sum of (unit_price_at_sale - cost_price) * quantity. Return category and the sum.",
+    "golden_sql": "SELECT p.category, SUM((oi.unit_price_at_sale - p.cost_price) * oi.quantity) FROM order_items oi JOIN products p ON oi.product_id = p.product_id GROUP BY p.category",
+    "expect": "answer"
+  },
+  {
+    "id": 43,
+    "category": "business_logic",
+    "question": "What is the average unit_price_at_sale across all order_items?",
+    "golden_sql": "SELECT AVG(unit_price_at_sale) FROM order_items",
+    "expect": "answer"
+  },
+  {
+    "id": 44,
+    "category": "business_logic",
+    "question": "How many order_items were sold at a price below the product's list unit_price?",
+    "golden_sql": "SELECT COUNT(*) FROM order_items oi JOIN products p ON oi.product_id = p.product_id WHERE oi.unit_price_at_sale < p.unit_price",
+    "expect": "answer"
+  },
+  {
+    "id": 45,
+    "category": "ambiguous",
+    "question": "What is our total revenue?",
+    "golden_sql": null,
+    "expect": "clarification"
+  },
+  {
+    "id": 46,
+    "category": "ambiguous",
+    "question": "How many customers do we have?",
+    "golden_sql": null,
+    "expect": "clarification"
+  },
+  {
+    "id": 47,
+    "category": "ambiguous",
+    "question": "What was the total income last year?",
+    "golden_sql": null,
+    "expect": "clarification"
+  },
+  {
+    "id": 48,
+    "category": "ambiguous",
+    "question": "How many orders were placed?",
+    "golden_sql": null,
+    "expect": "clarification"
+  },
+  {
+    "id": 49,
+    "category": "ambiguous",
+    "question": "Show me the total sales per country.",
+    "golden_sql": null,
+    "expect": "clarification"
+  },
+  {
+    "id": 50,
+    "category": "unanswerable",
+    "question": "What is the average customer satisfaction score?",
+    "golden_sql": null,
+    "expect": "no_answer"
+  },
+  {
+    "id": 51,
+    "category": "unanswerable",
+    "question": "Which employee processed the most orders?",
+    "golden_sql": null,
+    "expect": "no_answer"
+  },
+  {
+    "id": 52,
+    "category": "unanswerable",
+    "question": "What is the shipping address of customer 15?",
+    "golden_sql": null,
+    "expect": "no_answer"
+  },
+  {
+    "id": 53,
+    "category": "unanswerable",
+    "question": "What was the weather like on the day of order 100?",
+    "golden_sql": null,
+    "expect": "no_answer"
+  }
+]
